@@ -20,8 +20,10 @@ Sheeply uses a small companion resource pack solely for its custom particle defi
 ## Install
 
 1. [Download Sheeply-Bedrock.mcaddon](https://raw.githubusercontent.com/LazyLane/Sheeply-Bedrock/main/Sheeply-Bedrock.mcaddon).
-2. Open the `.mcaddon` file with Minecraft, then activate both Sheeply packs in a world. Script API packs require cheats to be enabled in that world.
-3. Run `/scriptevent sheeply:settings` in chat to open the settings form. You can also run `/function sheeply/settings` for the short help text.
+2. Open the `.mcaddon` file with Minecraft, then activate **Sheeply** under Behavior Packs and **Sheeply: Custom Visuals** under Resource Packs in the world settings. Both must be active for the water, rain, gloss, and sunrise effects to render. Script API packs require cheats to be enabled in that world.
+3. Run `/scriptevent sheeply:settings` in chat to open the working settings form. Water-entry, underwater, rain, wet-ground, sun-ray, breath-mote, and caustic toggles and sliders are included.
+
+If rain effects do not start in a world that was already raining when the packs were activated, change the weather once (for example, `/weather rain`) to notify the add-on; Bedrock's pinned stable script API does not expose a synchronous current-weather query.
 
 To install from source, copy `sheeply_bp` to `development_behavior_packs` and `sheeply_rp` to `development_resource_packs` under `com.mojang`, then activate both in a world with cheats enabled.
 

@@ -4,7 +4,7 @@
     "name": "Sheeply",
     "description": "Custom water, rain, wet-ground and sunlight effects inspired by Sheeply for Java.",
     "uuid": "7f7c1268-863a-40dc-9217-190a4c22eb1e",
-    "version": [1, 1, 0],
+    "version": [1, 2, 0],
     "min_engine_version": [1, 21, 80]
   },
   "modules": [
@@ -12,7 +12,7 @@
       "type": "script",
       "language": "javascript",
       "uuid": "0486304e-96ed-4aae-a6fc-669f276a7df9",
-      "version": [1, 1, 0],
+      "version": [1, 2, 0],
       "entry": "scripts/main.js"
     }
   ],
@@ -27,7 +27,7 @@
     },
     {
       "uuid": "c2c601bd-9479-4c7a-8f8e-6da986056e6a",
-      "version": [1, 0, 0]
+      "version": [1, 1, 0]
     }
   ]
 }

@@ -42,16 +42,19 @@ async function showSettings(player) {
     .toggle("Soft sun rays", enabled(player, "sunRays"))
     .toggle("Breathing motes", enabled(player, "breathing"))
     .toggle("Underwater caustics", enabled(player, "caustics"))
-    .slider("Effect density", 1, 5, 1, numberSetting(player, "density", 3, 1, 5))
-    .slider("Wet-ground strength", 1, 5, 1, numberSetting(player, "wetGroundStrength", 3, 1, 5))
-    .slider("Sun-ray strength", 1, 5, 1, numberSetting(player, "sunRayStrength", 3, 1, 5))
-    .slider("Wetting time (seconds)", 5, 120, 5, numberSetting(player, "wettingSeconds", 35, 5, 120))
-    .slider("Breathing speed", 1, 5, 1, numberSetting(player, "animationSpeed", 3, 1, 5))
-    .slider("Particle speed", 1, 5, 1, numberSetting(player, "particleSpeed", 3, 1, 5));
+    .slider("Effect density", 1, 5, { valueStep: 1, defaultValue: numberSetting(player, "density", 3, 1, 5) })
+    .slider("Wet-ground strength", 1, 5, { valueStep: 1, defaultValue: numberSetting(player, "wetGroundStrength", 3, 1, 5) })
+    .slider("Sun-ray strength", 1, 5, { valueStep: 1, defaultValue: numberSetting(player, "sunRayStrength", 3, 1, 5) })
+    .slider("Wetting time (seconds)", 5, 120, { valueStep: 5, defaultValue: numberSetting(player, "wettingSeconds", 35, 5, 120) })
+    .slider("Breathing speed", 1, 5, { valueStep: 1, defaultValue: numberSetting(player, "animationSpeed", 3, 1, 5) })
+    .slider("Particle speed", 1, 5, { valueStep: 1, defaultValue: numberSetting(player, "particleSpeed", 3, 1, 5) });
 
   try {
     const response = await form.show(player);
-    if (response.canceled || !Array.isArray(response.formValues) || response.formValues.length < 13) return;
+    if (response.canceled) return;
+    if (!Array.isArray(response.formValues) || response.formValues.length !== 13) {
+      throw new Error(`Expected 13 Sheeply settings, received ${response.formValues?.length ?? "no values"}`);
+    }
     const values = response.formValues;
     const keys = ["waterSplash", "waterMovement", "rainSplash", "wetGround", "sunRays", "breathing", "caustics"];
     keys.forEach((key, index) => toggleTag(player, DISABLED[key], values[index] === true));
@@ -222,12 +225,12 @@ system.runInterval(() => {
       if (state.wetness > 0.02 && state.wetSurfaces.size > 0 && ticks % 8 === 0) {
         const surfaces = Array.from(state.wetSurfaces.values());
         const strength = numberSetting(player, "wetGroundStrength", 3, 1, 5);
-        const reflections = Math.max(1, Math.ceil(density * strength / 3));
+        const reflections = Math.max(1, Math.ceil(density * strength));
         for (let i = 0; i < reflections; i++) {
           if (Math.random() > state.wetness) continue;
           const surface = surfaces[Math.floor(Math.random() * surfaces.length)];
           dimension.spawnParticle("sheeply:wet_gloss", surface);
-          if (Math.random() < 0.35) dimension.spawnParticle("sheeply:wet_glint", surface);
+          if (Math.random() < 0.5) dimension.spawnParticle("sheeply:wet_glint", surface);
         }
       }
       if (state.wetness === 0) state.wetSurfaces.clear();
@@ -236,11 +239,12 @@ system.runInterval(() => {
       state.wetSurfaces.clear();
     }
 
-    if (enabled(player, "sunRays") && dimension.id === "minecraft:overworld" && !raining && ticks % 20 === 0) {
-      const daylight = Math.max(0, Math.cos(((world.getTimeOfDay() - 6000) / 24000) * Math.PI * 2));
+    if (enabled(player, "sunRays") && dimension.id === "overworld" && !raining && ticks % 10 === 0) {
+      const timeOfDay = world.getTimeOfDay();
+      const daylight = Math.max(0, Math.cos(((timeOfDay - 6000) / 24000) * Math.PI * 2));
       if (daylight > 0.05) {
         const strength = numberSetting(player, "sunRayStrength", 3, 1, 5);
-        const rayCount = Math.max(1, Math.round(density * strength * daylight / 5));
+        const rayCount = Math.max(1, Math.round(density * strength * Math.min(1, daylight * 1.8) / 3));
         for (let i = 0; i < rayCount; i++) {
           const x = location.x + (Math.random() - 0.5) * 10;
           const z = location.z + (Math.random() - 0.5) * 10;
