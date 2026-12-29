@@ -221,11 +221,13 @@ system.runInterval(() => {
 
       if (state.wetness > 0.02 && state.wetSurfaces.size > 0 && ticks % 8 === 0) {
         const surfaces = Array.from(state.wetSurfaces.values());
-        const glints = Math.max(1, Math.ceil(density * numberSetting(player, "wetGroundStrength", 3, 1, 5) / 5));
-        for (let i = 0; i < glints; i++) {
+        const strength = numberSetting(player, "wetGroundStrength", 3, 1, 5);
+        const reflections = Math.max(1, Math.ceil(density * strength / 3));
+        for (let i = 0; i < reflections; i++) {
           if (Math.random() > state.wetness) continue;
           const surface = surfaces[Math.floor(Math.random() * surfaces.length)];
-          dimension.spawnParticle("sheeply:wet_glint", surface);
+          dimension.spawnParticle("sheeply:wet_gloss", surface);
+          if (Math.random() < 0.35) dimension.spawnParticle("sheeply:wet_glint", surface);
         }
       }
       if (state.wetness === 0) state.wetSurfaces.clear();
