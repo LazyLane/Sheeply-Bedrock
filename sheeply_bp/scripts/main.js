@@ -239,7 +239,7 @@ system.runInterval(() => {
       state.wetSurfaces.clear();
     }
 
-    if (enabled(player, "sunRays") && dimension.id === "overworld" && !raining && ticks % 10 === 0) {
+    if (enabled(player, "sunRays") && dimension.id === "minecraft:overworld" && !raining && ticks % 10 === 0) {
       const timeOfDay = world.getTimeOfDay();
       const daylight = Math.max(0, Math.cos(((timeOfDay - 6000) / 24000) * Math.PI * 2));
       if (daylight > 0.05) {
