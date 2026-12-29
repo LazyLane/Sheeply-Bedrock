@@ -15,7 +15,7 @@ This behavior pack uses the stable `@minecraft/server` and `@minecraft/server-ui
 
 ## Install
 
-1. Download `Sheeply-Bedrock.mcaddon` from the repository's [Releases](https://github.com/LazyLane/Sheeply-Bedrock/releases).
+1. [Download Sheeply-Bedrock.mcaddon](https://raw.githubusercontent.com/LazyLane/Sheeply-Bedrock/main/Sheeply-Bedrock.mcaddon).
 2. Open the `.mcaddon` file with Minecraft, then activate the Sheeply behavior pack in a world. Script API packs require cheats to be enabled in that world.
 3. Run `/scriptevent sheeply:settings` in chat to open the settings form. You can also run `/function sheeply/settings` for the short help text.
 
@@ -25,6 +25,13 @@ To install from source, copy the `sheeply_bp` folder to the `development_behavio
 
 Bedrock behavior packs do not expose the Java mod's client-renderer hooks. Wet-ground sheen, sun rays, player breathing animation, and changing the attack cooldown are not included: they require client rendering or combat hooks that a normal Bedrock add-on cannot provide. The add-on does not change damage or combat rules.
 
-## Build and release
+## Build
 
-Use the repository's **Package Bedrock Addon** workflow to validate the JSON and JavaScript syntax, package the behavior pack, and publish the downloadable `v1.0.0` release.
+The `.mcaddon` is a ZIP bundle containing the behavior pack as a nested `.mcpack`. From the repository root, build it with:
+
+```sh
+cd sheeply_bp
+zip -qr ../Sheeply-Behavior.mcpack .
+cd ..
+zip -q Sheeply-Bedrock.mcaddon Sheeply-Behavior.mcpack
+```
