@@ -6,32 +6,35 @@ A Bedrock behavior-pack port of the visual-effects portion of [Sheeply for Java]
 
 ## Included
 
-- Water-entry splashes.
-- Bubbles while moving underwater.
-- Rain splashes on nearby solid ground.
-- An in-game options form for those three effects, saved per player as tags.
+- Original animated ripple rings and hand-drawn spray droplets on water entry.
+- Custom rising bubbles while moving underwater, plus soft caustic glimmers as an extra.
+- Original small ripple-and-spray impacts for rain hitting exposed ground (not vanilla rain particles).
+- A damp-ground sheen that builds during rain and fades afterward.
+- Subtle golden daylight shafts in the Overworld and soft breathing motes while idle.
+- Per-player toggles and controls for effect density, wetting time, strengths, and animation speed.
 
 This behavior pack uses the stable `@minecraft/server` and `@minecraft/server-ui` 2.0.0 modules and declares Minecraft Bedrock 1.21.80 as its minimum engine version. It is designed to work on newer Bedrock releases that retain those stable APIs; the minimum is not a claim that 1.21.80 is the newest release.
+
+Sheeply uses a small companion resource pack solely for its custom particle definitions and textures. The `.mcaddon` imports both packs together.
 
 ## Install
 
 1. [Download Sheeply-Bedrock.mcaddon](https://raw.githubusercontent.com/LazyLane/Sheeply-Bedrock/main/Sheeply-Bedrock.mcaddon).
-2. Open the `.mcaddon` file with Minecraft, then activate the Sheeply behavior pack in a world. Script API packs require cheats to be enabled in that world.
+2. Open the `.mcaddon` file with Minecraft, then activate both Sheeply packs in a world. Script API packs require cheats to be enabled in that world.
 3. Run `/scriptevent sheeply:settings` in chat to open the settings form. You can also run `/function sheeply/settings` for the short help text.
 
-To install from source, copy the `sheeply_bp` folder to the `development_behavior_packs` directory under `com.mojang`, then activate it in a world with cheats enabled.
+To install from source, copy `sheeply_bp` to `development_behavior_packs` and `sheeply_rp` to `development_resource_packs` under `com.mojang`, then activate both in a world with cheats enabled.
 
 ## Bedrock differences
 
-Bedrock behavior packs do not expose the Java mod's client-renderer hooks. Wet-ground sheen, sun rays, player breathing animation, and changing the attack cooldown are not included: they require client rendering or combat hooks that a normal Bedrock add-on cannot provide. The add-on does not change damage or combat rules.
+The wet-ground sheen and sun rays are custom particle approximations rather than Java's translucent world-renderer overlays. Breathing is represented by subtle custom motes instead of model-bone movement. Bedrock add-ons cannot change the engine's attack cooldown, so Sheeply leaves combat rules untouched.
 
 ## Build
 
-The `.mcaddon` is a ZIP bundle containing the behavior pack as a nested `.mcpack`. From the repository root, build it with:
+The `.mcaddon` is a ZIP bundle containing separate behavior and resource `.mcpack` files. From the repository root, build it with:
 
 ```sh
-cd sheeply_bp
-zip -qr ../Sheeply-Behavior.mcpack .
-cd ..
-zip -q Sheeply-Bedrock.mcaddon Sheeply-Behavior.mcpack
+(cd sheeply_bp && zip -qr ../Sheeply-Behavior.mcpack .)
+(cd sheeply_rp && zip -qr ../Sheeply-Visuals.mcpack .)
+zip -q Sheeply-Bedrock.mcaddon Sheeply-Behavior.mcpack Sheeply-Visuals.mcpack
 ```

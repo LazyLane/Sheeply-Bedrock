@@ -1,1 +1,1 @@
-tellraw @s {"rawtext":[{"text":"§bSheeply settings: run /scriptevent sheeply:settings to open the options form."},{"text":"§7The form toggles water-entry splashes, underwater movement bubbles, and rain splashes."}]}
+tellraw @s {"rawtext":[{"text":"§bSheeply settings: run /scriptevent sheeply:settings to open the options form."},{"text":"§7Toggle custom water and rain effects, wet-ground shimmer, sun rays, breathing motes, and underwater caustics."}]}
