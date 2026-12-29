@@ -1,0 +1,36 @@
+name: Package Bedrock Addon
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish_release:
+        description: Publish a downloadable v1.0.0 GitHub release
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate addon manifest
+        run: python -m json.tool sheeply_bp/manifest.json > /dev/null
+      - name: Validate script syntax
+        run: node --input-type=module --check < sheeply_bp/scripts/main.js
+      - name: Package mcaddon
+        run: cd sheeply_bp && zip -qr ../Sheeply-Bedrock.mcaddon .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sheeply-Bedrock-mcaddon
+          path: Sheeply-Bedrock.mcaddon
+          if-no-files-found: error
+          retention-days: 30
+      - name: Publish GitHub release
+        if: ${{ inputs.publish_release }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create v1.0.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Sheeply Bedrock v1.0.0" --notes "Initial Bedrock behavior-pack port: water-entry splashes, underwater movement bubbles, rain splashes, and an in-game settings form." --prerelease Sheeply-Bedrock.mcaddon

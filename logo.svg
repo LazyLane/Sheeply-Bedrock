@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">Sheeply Bedrock</title>
+  <rect width="256" height="256" fill="#a94f19"/>
+  <rect x="16" y="18" width="224" height="220" rx="8" fill="#795b49"/>
+  <path fill="#bc671f" d="M16 18h224v47H16z"/>
+  <path fill="#998d87" d="M16 65h224v38H16z"/>
+  <path fill="#25232a" d="M16 103h38v39H16zm186 0h38v39h-38z"/>
+  <path fill="#8da8c8" d="M54 103h38v39H54zm110 0h38v39h-38z"/>
+  <path fill="#66564f" d="M92 103h72v39H92zM16 142h224v35H16z"/>
+  <path fill="#aa84a8" d="M94 177h68v61H94z"/>
+  <g transform="translate(24 177)">
+    <path fill="#35b4e8" d="m18 30 30-10 23 10-10 18H27z"/>
+    <path fill="#2695ce" d="m48 20 24 11-2 17-17 1z"/>
+    <path fill="#45c9f4" d="m22 27-9 5-7 18 20 2 9-16zm26-8 12-9 20 4 11 15-19 2z"/>
+    <path fill="#d5c4a4" d="M22 49h10l-2 14h-8zm26 0h10l4 14H49z"/>
+    <path fill="#55504d" d="M21 62h11v4H19zm29 0h13v4H50z"/>
+    <path fill="#f2d6c3" d="m63 35 14-1-2 11-12 3z"/>
+    <circle cx="68" cy="39" r="2" fill="#273743"/>
+    <path fill="none" stroke="#844bd5" stroke-width="3" stroke-dasharray="3 5" d="M18 15c-10-10 8-12 1-3m35-3c11-10-4-13-2-4"/>
+  </g>
+</svg>
